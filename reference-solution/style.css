@@ -1,0 +1,182 @@
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #263127;
+  background: #f3f4ed;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 80% 12%, rgba(219, 235, 168, .55), transparent 26rem),
+    #f3f4ed;
+}
+
+button, input { font: inherit; }
+
+.page-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 32px 18px;
+}
+
+.habit-card {
+  width: min(100%, 560px);
+  padding: clamp(24px, 6vw, 48px);
+  border: 1px solid #e1e4d8;
+  border-radius: 18px;
+  background: rgba(255, 255, 251, .94);
+  box-shadow: 0 24px 70px rgba(49, 61, 43, .09);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #758447;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  line-height: 1;
+  letter-spacing: -.065em;
+}
+
+h1 span { color: #90a84f; }
+
+.intro {
+  margin: 16px 0 30px;
+  color: #667064;
+  line-height: 1.6;
+}
+
+#habit-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+.form-row {
+  display: flex;
+  gap: 9px;
+}
+
+#habit-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 13px;
+  border: 1px solid #d8ddce;
+  border-radius: 9px;
+  color: inherit;
+  background: #fff;
+}
+
+#habit-input::placeholder { color: #969d8e; }
+
+.add-button, .toggle-button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add-button {
+  flex: 0 0 auto;
+  padding: 0 17px;
+  color: #24301f;
+  background: #d8ed9d;
+}
+
+.add-button:hover { background: #cbe589; }
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #6b83cc;
+  outline-offset: 3px;
+}
+
+.status-message {
+  min-height: 1.5em;
+  margin: 9px 0 0;
+  color: #56683a;
+  font-size: .85rem;
+}
+
+.empty-state {
+  margin: 18px 0 0;
+  padding: 17px;
+  border: 1px dashed #cfd6c1;
+  border-radius: 10px;
+  color: #697260;
+  text-align: center;
+  font-size: .9rem;
+}
+
+.empty-state[hidden], .habit-list[hidden] { display: none; }
+
+.habit-list {
+  display: grid;
+  gap: 9px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.habit-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e1e4d8;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.habit-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.habit-item.is-done .habit-name {
+  color: #7b8274;
+  text-decoration: line-through;
+}
+
+.toggle-button {
+  flex: 0 0 auto;
+  padding: 0 12px;
+  color: #41552d;
+  background: #eef3e3;
+  font-size: .82rem;
+}
+
+.toggle-button[aria-pressed="true"] {
+  color: #fff;
+  background: #637a43;
+}
+
+.footnote {
+  margin: 26px 0 0;
+  color: #858c7e;
+  font-size: .75rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 430px) {
+  .form-row { align-items: stretch; flex-direction: column; }
+  .add-button { width: 100%; }
+  .habit-item { align-items: flex-start; flex-direction: column; }
+  .toggle-button { width: 100%; }
+}
